@@ -5,7 +5,7 @@
     {
       "name": "github",
       "description": "Show GitHub repository information",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "kind": "command",
       "runtime": "core",
       "path": "commands/github",
@@ -15,7 +15,7 @@
     {
       "name": "confighunter",
       "description": "Install complete xfetch config presets from xfetch-cli/configs",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "kind": "command",
       "runtime": "core",
       "path": "commands/confighunter",

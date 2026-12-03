@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Command addons now use the shared command request parser, so they answer
+  `describe` admin requests with name, version, description and usage.
+- Bumped both command versions by one patch.
+
 ## 0.2.1
 
 - `confighunter` now prints live ASCII progress while installing and supports

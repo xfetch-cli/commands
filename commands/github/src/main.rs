@@ -5,33 +5,14 @@
 //! language metadata through the sandboxed HTTP host call, and prints one
 //! `key: value` line per field.
 
-use serde::Deserialize;
 use serde_json::Value;
-use std::io::Read;
+use xfetch_command_api::read_command_request;
 use xfetch_guest_api::{HostCallError, http_request, log};
 
 const REQUEST_TIMEOUT_MS: u64 = 5_000;
 
-#[derive(Debug, Deserialize)]
-struct CommandRequest {
-    #[serde(default = "default_version")]
-    version: u32,
-    #[serde(default = "default_kind")]
-    kind: String,
-    #[serde(default)]
-    args: Vec<String>,
-}
-
-fn default_version() -> u32 {
-    1
-}
-
-fn default_kind() -> String {
-    "command".to_string()
-}
-
 fn main() {
-    let request = match read_request() {
+    let request = match read_command_request() {
         Ok(request) => request,
         Err(err) => {
             eprintln!("{err}");
@@ -71,17 +52,6 @@ fn main() {
             std::process::exit(1);
         }
     }
-}
-
-fn read_request() -> Result<CommandRequest, String> {
-    let mut input = String::new();
-    std::io::stdin()
-        .read_to_string(&mut input)
-        .map_err(|err| format!("failed to read command request: {err}"))?;
-    if input.trim().is_empty() {
-        return Err("missing command request on stdin".to_string());
-    }
-    serde_json::from_str(&input).map_err(|err| format!("invalid command request: {err}"))
 }
 
 /// Accepts `owner/repo`, `https://github.com/owner/repo` and

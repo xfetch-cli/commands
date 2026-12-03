@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Migrated to `xfetch-command-api` 0.3.2 and answers admin `describe`
+  requests.
+
 ## 0.1.1
 
 - Added live ASCII progress bars through the host log and `--no-progress`.

@@ -182,22 +182,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
+name = "xfetch-api-common"
+version = "0.3.1"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "xfetch-command-api"
+version = "0.3.2"
+dependencies = [
+ "serde",
+ "serde_json",
+ "xfetch-api-common",
+]
+
+[[package]]
 name = "xfetch-command-confighunter"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "base64",
  "serde",
  "serde_json",
  "sha2",
+ "xfetch-command-api",
  "xfetch-guest-api",
 ]
 
 [[package]]
 name = "xfetch-command-github"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "serde",
  "serde_json",
+ "xfetch-command-api",
  "xfetch-guest-api",
 ]
 

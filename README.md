@@ -6,6 +6,8 @@
   run through xfetch.
 </p>
 
+<p><strong>Admin:</strong> Commands using <code>xfetch-command-api</code> 0.3.2 answer admin <code>describe</code> requests with name, version, description and usage.</p>
+
 <h2>Usage</h2>
 
 <pre><code class="language-bash">xfetch command install github

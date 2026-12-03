@@ -13,9 +13,9 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
 use std::fs;
-use std::io::Read;
 use std::path::{Component, Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
+use xfetch_command_api::read_command_request;
 use xfetch_guest_api::{HostCallError, host_call, http_request, log};
 
 const CONFIG_ROOT: &str = "/config";
@@ -25,16 +25,6 @@ const CATALOG_PATH: &str = "configshunter/index.json";
 const INTERNAL_DIR: &str = ".confighunter";
 const HTTP_TIMEOUT_MS: u64 = 60_000;
 const USER_AGENT: &str = concat!("xfetch-command-confighunter/", env!("CARGO_PKG_VERSION"));
-
-#[derive(Debug, Deserialize)]
-struct CommandRequest {
-    #[serde(default = "default_version")]
-    version: u32,
-    #[serde(default = "default_kind")]
-    kind: String,
-    #[serde(default)]
-    args: Vec<String>,
-}
 
 #[derive(Debug, Deserialize)]
 struct Catalog {
@@ -113,7 +103,7 @@ fn main() {
 }
 
 fn run() -> Result<(), String> {
-    let request = read_request()?;
+    let request = read_command_request()?;
     if request.version != 1 || request.kind != "command" {
         return Err(format!(
             "unsupported command request: version {} kind '{}'",
@@ -135,25 +125,6 @@ fn run() -> Result<(), String> {
             progress,
         } => install_preset_command(&name, &branch, backup, progress),
     }
-}
-
-fn read_request() -> Result<CommandRequest, String> {
-    let mut input = String::new();
-    std::io::stdin()
-        .read_to_string(&mut input)
-        .map_err(|err| format!("failed to read command request: {err}"))?;
-    if input.trim().is_empty() {
-        return Err("missing command request on stdin".to_string());
-    }
-    serde_json::from_str(&input).map_err(|err| format!("invalid command request: {err}"))
-}
-
-fn default_version() -> u32 {
-    1
-}
-
-fn default_kind() -> String {
-    "command".to_string()
 }
 
 fn parse_action(args: &[String]) -> Result<Action, String> {
