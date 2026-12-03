@@ -3,3 +3,15 @@
 *.wasm
 !commands/github/dist/*.wasm
 !commands/confighunter/dist/*.wasm
+*.test
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*.tmp
+*.log
