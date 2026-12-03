@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2026-12-03
 
 - Command addons now use the shared command request parser, so they answer
   `describe` admin requests with name, version, description and usage.
 - Bumped both command versions by one patch.
+- Expanded `.gitignore` and documented the dev-branch PR workflow.
 
 ## 0.2.1
 
