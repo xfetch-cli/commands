@@ -9,7 +9,9 @@
   "artifact": "dist/github.wasm",
   "capabilities": {
     "http": {
-      "allow": ["https://api.github.com/repos/*"]
+      "allow": [
+        "https://api.github.com/repos/*"
+      ]
     }
   },
   "limits": {
@@ -17,5 +19,7 @@
     "memory_mb": 64,
     "output_kb": 64,
     "host_call_kb": 256
-  }
+  },
+  "artifact_url": "https://github.com/xfetch-cli/commands/releases/download/wasm-github-v0.1.2/github.wasm",
+  "sha256": "5f6f688e25cd50689952a95ecca6b82ee3b1d9824029b48d2c5dc76020b6e319"
 }
