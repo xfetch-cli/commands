@@ -5,11 +5,13 @@
   "description": "Install complete xfetch config presets from xfetch-cli/configs",
   "kind": "command",
   "runtime": "core",
-  "build": "cargo build --release --target wasm32-wasip1 -p xfetch-command-confighunter",
+  "build": "cargo build --release --target wasm32-wasip1 -p xfetch-command-confighunter && mkdir -p dist && cp ../../target/wasm32-wasip1/release/xfetch-command-confighunter.wasm dist/confighunter.wasm",
   "artifact": "dist/confighunter.wasm",
   "capabilities": {
     "http": {
-      "allow": ["https://raw.githubusercontent.com/xfetch-cli/configs/*"]
+      "allow": [
+        "https://raw.githubusercontent.com/xfetch-cli/configs/*"
+      ]
     },
     "fs": [
       {
@@ -24,5 +26,7 @@
     "memory_mb": 128,
     "output_kb": 512,
     "host_call_kb": 4096
-  }
+  },
+  "artifact_url": "https://github.com/xfetch-cli/commands/releases/download/wasm-confighunter-v0.1.2/confighunter.wasm",
+  "sha256": "6c44bb433e0ae1b73fa80c3414ce8e2cb9c4f66d4fbd5ef681e2021eff7f4921"
 }
