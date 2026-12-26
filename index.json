@@ -7,7 +7,8 @@
       "description": "Show GitHub repository information",
       "version": "0.1.2",
       "kind": "command",
-      "runtime": "core",
+      "runtime": "wasm",
+      "guest_runtime": "core",
       "path": "commands/github",
       "install": "github",
       "repo": "https://github.com/xfetch-cli/commands.git"
@@ -17,7 +18,8 @@
       "description": "Install complete xfetch config presets from xfetch-cli/configs",
       "version": "0.1.2",
       "kind": "command",
-      "runtime": "core",
+      "runtime": "wasm",
+      "guest_runtime": "core",
       "path": "commands/confighunter",
       "install": "confighunter",
       "repo": "https://github.com/xfetch-cli/commands.git"

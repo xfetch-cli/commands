@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Catalog entries for `github` and `confighunter` now declare
+  `"runtime": "wasm"` with `"guest_runtime": "core"`, matching the WebAssembly
+  command artifacts and the plugins/effects/extensions catalogs.
+
 ## 2026-12-03
 
 - Command addons now use the shared command request parser, so they answer
